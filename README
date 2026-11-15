@@ -1,5 +1,5 @@
-🎓 Enterprise Learning Management System (Microservices Architecture)
-Built with Spring Boot, MySQL, PostgreSQL, Docker, Spring Security, and JWT
+🎓 Enterprise Learning Management System (Microservices Architecture/ Multi-Module Layout or Monorepo Approach)
+Built with Spring Boot, MySQL, PostgreSQL, MongoDB, Stripe, Resend, Docker, Spring Security, OAuth2.0, Keycloak and JWT
 
 Welcome to the Enterprise Learning Management System (ELMS) — a modern, distributed, microservices-based backend designed for large organizations to manage learning content, courses, users, assessments, certifications, and reporting at scale.
 This application is engineered using Spring Boot microservices, backed by MySQL and PostgreSQL, and built to operate reliably in enterprise environments.

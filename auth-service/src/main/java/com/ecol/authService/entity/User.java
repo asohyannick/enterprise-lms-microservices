@@ -1,7 +1,5 @@
 package com.ecol.authService.entity;
 import com.ecol.authService.enums.UserRole;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,7 +12,8 @@ import java.util.UUID;
 @Table(
         name = "users",
         indexes = {
-                @Index(name = "idx_user_email", columnList = "email")
+                @Index(name = "idx_user_email", columnList = "email"),
+                @Index(name = "idx_user_otp_code", columnList = "otpCode", unique = true)
         }
 )
 @Getter
@@ -23,91 +22,63 @@ import java.util.UUID;
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(updatable = false, nullable = false)
     private UUID id;
 
     @Column(name = "first_name", length = 100)
     private String firstName;
-
     @Column(name = "last_name", length = 100)
     private String lastName;
 
     @Column(nullable = false, unique = true, length = 256)
     private String email;
 
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @Column(nullable = false)
+    @Column(name = "password")
     private String password;
 
-    @Enumerated(EnumType.STRING)
-    private UserRole role = UserRole.BURSAR;
+    @Enumerated(EnumType.STRING) @Column(nullable = false)
+    private UserRole role;
 
     @Column(nullable = false)
-    private boolean accountVerified = false;
-
+    private boolean accountVerified;
     @Column(nullable = false)
-    private boolean accountBlocked = false;
-
+    private boolean accountBlocked;
     @Column(nullable = false)
-    private boolean accountDeleted = false;
-
+    private boolean accountDeleted;
     @Column(nullable = false)
-    private boolean accountSuspended = false;
-
+    private boolean accountSuspended;
     @Column(nullable = false)
-    private boolean accountLocked = false;
+    private boolean accountLocked;
 
-    @Column(length = 20)
+    @Column(length = 100)
     private String otpCode;
-
     @Column(nullable = false)
-    private boolean otpCodeVerified = false;
-
+    private boolean otpCodeVerified;
     private Instant otpExpiryDate;
+    @Column(nullable = false)
+    private int otpAttempts;
 
-    @Column
     private String magicLinkToken;
-
-    @Column
-    private String forgotPassword;
-
-    @Column
-    private String resetPassword;
-	
-	@Column(nullable = true)
-	private  int failedLoginAttempts;
-	
-	@JsonIgnore
-	private Instant lockedUntil;
-
-    @Column(nullable = true)
+    private Instant magicLinkExpiryDate;
     private String verifyMagicLinkToken;
 
+    private String forgotPassword;
+    private Instant forgotPasswordExpiryDate;
+    private String resetPassword;
+
     @Column(nullable = false)
-    private Instant magicLinkExpiryDate;
-
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @Column
-    private String accessToken;
-
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @Column
-    private String refreshToken;
+    private int failedLoginAttempts;
+    private Instant lockedUntil;
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
-
     @UpdateTimestamp
     @Column(nullable = false)
     private Instant updatedAt;
 
-    @PrePersist
-    @PreUpdate
+    @PrePersist @PreUpdate
     private void normalize() {
-        if (email != null) {
-            email = email.toLowerCase();
-        }
+        if (email != null) email = email.toLowerCase();
     }
 }

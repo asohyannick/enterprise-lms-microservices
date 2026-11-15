@@ -48,7 +48,7 @@ spring:
         staff-hired: staff.hired              # ← listens to this
       group-id: auth-group
 
-  # ── Mail ──────────────────────────────────────────────────
+  # ── RESEND API ──────────────────────────────────────────────────
   mail:
     host: ${MAIL_HOST:smtp.mailtrap.io}
     port: ${MAIL_PORT:587}
@@ -61,12 +61,21 @@ spring:
           starttls:
             enable: true
 
-# ── JWT ───────────────────────────────────────────────────
-jwt:
-  secret-key: ${JWT_SECRET_KEY}
-  access-token-expiration-ms: ${JWT_ACCESS_TOKEN_EXPIRATION_MS}
-  refresh-token-expiration-ms: ${JWT_REFRESH_TOKEN_EXPIRATION_MS}
-  magic-link-expiration-ms: ${JWT_MAGIC_LINK_EXPIRATION_TOKEN_MS}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${keycloak.server-url}/realms/${keycloak.realm}
+          jwk-set-uri: ${keycloak.server-url}/realms/${keycloak.realm}/protocol/openid-connect/certs
+
+# ── KEYCLOCK ───────────────────────────────────────────────────
+keycloak:
+  server-url: ${KEYCLOAK_URL:http://localhost:8080}
+  realm: ${KEYCLOAK_REALM:sms}
+  client-id: ${KEYCLOAK_CLIENT_ID:auth-service}
+  client-secret: ${KEYCLOAK_CLIENT_SECRET}   # keep in .env, never in Git
+  google-idp-alias: google
+
 
 # ── Firebase ──────────────────────────────────────────────
 firebase:

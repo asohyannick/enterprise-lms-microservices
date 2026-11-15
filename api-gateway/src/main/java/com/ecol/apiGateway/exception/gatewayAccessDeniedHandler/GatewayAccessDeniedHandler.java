@@ -19,9 +19,16 @@ public class GatewayAccessDeniedHandler implements AccessDeniedHandler {
     private final ErrorResponseWriter writer;
 
     @Override
-    public void handle(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,
-                       @NonNull AccessDeniedException ex) throws IOException {
-        writer.write(response, HttpStatus.FORBIDDEN,
-                "You do not have permission to access this resource", request);
+    public void handle(
+            @NonNull HttpServletRequest request,
+            @NonNull HttpServletResponse response,
+            @NonNull AccessDeniedException ex
+    ) throws IOException {
+        writer.write(
+                response,
+                HttpStatus.FORBIDDEN,
+                "You do not have permission to access this resource",
+                request
+        );
     }
 }

@@ -23,8 +23,7 @@ public class StudentProfile {
   
   @PrePersist
   protected  void onCreate() {
-	  Instant now = Instant.now();
-	  this.createdAt = now;
+      this.createdAt = Instant.now();
   }
   
   @PreUpdate

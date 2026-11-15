@@ -8,6 +8,8 @@ server:
   port: 8888
 
 spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
   application:
     name: config-server
 
@@ -63,3 +65,6 @@ logging:
     org.springframework.cloud.config: INFO
     org.springframework.cloud.bus: INFO
     org.springframework.kafka: INFO
+
+api:
+  version: ${API_VERSION:v1}

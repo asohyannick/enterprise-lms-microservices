@@ -1,16 +1,24 @@
 FROM eclipse-temurin:25-jdk-alpine AS build
 
-WORKDIR /app
+WORKDIR /workspace
 
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
+COPY pom.xml ./pom.xml
 
-RUN chmod +x mvnw
+COPY config-server/.mvn/ config-server/.mvn/
+COPY config-server/mvnw config-server/pom.xml config-server/
 
-RUN ./mvnw dependency:go-offline -q
+WORKDIR /workspace/config-server
 
-COPY src/ src/
-RUN ./mvnw clean package -DskipTests -q
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
+
+
+RUN --mount=type=cache,id=m2-config-server,target=/root/.m2 \
+    ./mvnw -B -q dependency:go-offline
+
+
+COPY config-server/src/ src/
+RUN --mount=type=cache,id=m2-config-server,target=/root/.m2 \
+    ./mvnw -B -q clean package -Dmaven.test.skip=true
 
 FROM eclipse-temurin:25-jre-alpine AS runtime
 
@@ -19,7 +27,7 @@ USER sms
 
 WORKDIR /app
 
-COPY --from=build /app/target/config-server-*.jar app.jar
+COPY --from=build /workspace/config-server/target/config-server-*.jar app.jar
 
 EXPOSE 8888
 

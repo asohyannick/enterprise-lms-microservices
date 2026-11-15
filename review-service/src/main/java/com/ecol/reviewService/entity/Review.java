@@ -1,6 +1,4 @@
 package com.ecol.reviewService.entity;
-
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

@@ -1,38 +1,30 @@
 package com.ecol.authService.exception.badRequestException;
 
-import lombok.Getter;
+import com.ecol.authService.exception.apiException.ApiException;
+import org.springframework.http.HttpStatus;
 
 import java.io.Serial;
 
-@Getter
-public class BadRequestException extends RuntimeException {
+public class BadRequestException extends ApiException {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
     private static final String DEFAULT_MESSAGE = "Bad Request Exception";
-    private static final int DEFAULT_STATUS_CODE = 400;
-
-    private final int statusCode;
 
     public BadRequestException() {
-        super(DEFAULT_MESSAGE);
-        this.statusCode = DEFAULT_STATUS_CODE;
+        super(HttpStatus.BAD_REQUEST, DEFAULT_MESSAGE);
     }
 
     public BadRequestException(String message) {
-        super(message);
-        this.statusCode = DEFAULT_STATUS_CODE;
+        super(HttpStatus.BAD_REQUEST, message);
     }
 
     public BadRequestException(Throwable cause) {
-        super(DEFAULT_MESSAGE, cause);
-        this.statusCode = DEFAULT_STATUS_CODE;
+        super(HttpStatus.BAD_REQUEST, DEFAULT_MESSAGE, cause);
     }
 
     public BadRequestException(String message, Throwable cause) {
-        super(message, cause);
-        this.statusCode = DEFAULT_STATUS_CODE;
+        super(HttpStatus.BAD_REQUEST, message, cause);
     }
-
 }

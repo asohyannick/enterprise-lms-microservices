@@ -7,7 +7,6 @@
 x-common-env: &common-env
   env_file:
     - .env
-    - .env.docker
 
 networks:
   sms-network:
@@ -306,8 +305,8 @@ services:
   # ============================================================
   config-server:
     build:
-      context: ./config-server
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: config-server/Dockerfile
     container_name: sms-config-server
     <<: *common-env
     ports:
@@ -335,8 +334,8 @@ services:
   # ============================================================
   api-gateway:
     build:
-      context: ./api-gateway
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: api-gateway/Dockerfile
     container_name: sms-api-gateway
     <<: *common-env
     ports:
@@ -367,8 +366,8 @@ services:
   # ============================================================
   auth-service:
     build:
-      context: ./auth-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: auth-service/Dockerfile
     container_name: sms-auth-service
     <<: *common-env
     ports:
@@ -394,8 +393,8 @@ services:
   # ============================================================
   admission-service:
     build:
-      context: ./admission-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: admission-service/Dockerfile
     container_name: sms-admission-service
     <<: *common-env
     ports:
@@ -421,8 +420,8 @@ services:
   # ============================================================
   course-service:
     build:
-      context: ./course-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: course-service/Dockerfile
     container_name: sms-course-service
     <<: *common-env
     ports:
@@ -448,8 +447,8 @@ services:
   # ============================================================
   assignment-service:
     build:
-      context: ./assignment-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: assignment-service/Dockerfile
     container_name: sms-assignment-service
     <<: *common-env
     ports:
@@ -473,12 +472,38 @@ services:
   # ============================================================
   payment-service:
     build:
-      context: ./payment-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: payment-service/Dockerfile
     container_name: sms-payment-service
     <<: *common-env
     ports:
       - "${PAYMENT_SERVICE_PORT}:8085"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - sms-network
+
+
+  # ============================================================
+  #  Cart-service — PostgreSQL + Kafka
+  # ============================================================
+  cart-service:
+    build:
+      context: .
+      dockerfile: cart-service/Dockerfile
+    container_name: sms-cart-service
+    <<: *common-env
+    ports:
+      - "${CART_SERVICE_PORT}:8095"
     environment:
       SPRING_PROFILES_ACTIVE: docker
     depends_on:
@@ -498,8 +523,8 @@ services:
   # ============================================================
   notification-service:
     build:
-      context: ./notification-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: notification-service/Dockerfile
     container_name: sms-notification-service
     <<: *common-env
     ports:
@@ -528,8 +553,8 @@ services:
   # ============================================================
   quiz-service:
     build:
-      context: ./quiz-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: quiz-service/Dockerfile
     container_name: sms-quiz-service
     <<: *common-env
     ports:
@@ -555,8 +580,8 @@ services:
   # ============================================================
   inventory-service:
     build:
-      context: ./inventory-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: inventory-service/Dockerfile
     container_name: sms-inventory-service
     <<: *common-env
     ports:
@@ -582,8 +607,8 @@ services:
   # ============================================================
   human-resource-service:
     build:
-      context: ./human-resource-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: human-resource-service/Dockerfile
     container_name: sms-human-resource-service
     <<: *common-env
     ports:
@@ -609,8 +634,8 @@ services:
   # ============================================================
   review-service:
     build:
-      context: ./review-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: review-service/Dockerfile
     container_name: sms-review-service
     <<: *common-env
     ports:
@@ -636,8 +661,8 @@ services:
   # ============================================================
   staffprofile-service:
     build:
-      context: ./staffProfile-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: staffProfile-service/Dockerfile
     container_name: sms-staffprofile-service
     <<: *common-env
     ports:
@@ -663,8 +688,8 @@ services:
   # ============================================================
   studentprofile-service:
     build:
-      context: ./studentProfile-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: studentProfile-service/Dockerfile
     container_name: sms-studentprofile-service
     <<: *common-env
     ports:
@@ -690,8 +715,8 @@ services:
   # ============================================================
   attendance-service:
     build:
-      context: ./attendance-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: attendance-service/Dockerfile
     container_name: sms-attendance-service
     <<: *common-env
     ports:

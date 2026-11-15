@@ -1,0 +1,20 @@
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-service
+
+api:
+  version: ${API_VERSION:v1}
+
+app:
+  name: ${APP_NAME:Ecol SMS}
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  kafka:
+    topics:
+      auth-notification: auth.notification
+
+resend:
+  api-key: ${RESEND_API_KEY}
+  sender-email: ${RESEND_SENDER_EMAIL}
+  sender-name: ${RESEND_SENDER_NAME}

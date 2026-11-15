@@ -1,5 +1,7 @@
 package com.ecol.paymentService.entity;
 
+import com.ecol.paymentService.enums.paymentStatus.PaymentStatus;
+import com.ecol.paymentService.enums.paymentType.PaymentType;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,8 +23,10 @@ public class Payment {
  private UUID id;
  
  private String paymentId;
- private String paymentType;
- private String paymentStatus;
+ @Enumerated(EnumType.STRING)
+ private PaymentType paymentType = PaymentType.STRIPE;
+ @Enumerated(EnumType.STRING)
+ private PaymentStatus paymentStatus = PaymentStatus.PENDING;
  private BigDecimal paymentAmount;
  private Instant createdDate;
  private Instant updatedDate;
@@ -36,8 +40,7 @@ public class Payment {
  
  @PreUpdate
  protected void onUpdate() {
-	 Instant now = Instant.now();
-	 this.updatedDate = now;
+     this.updatedDate = Instant.now();
  }
  
  

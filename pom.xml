@@ -35,20 +35,18 @@
         <module>attendance-service</module>
         <module>ai-service</module>
         <module>notification-service</module>
+        <module>cart-service</module>
     </modules>
 
     <properties>
         <java.version>25</java.version>
         <spring-cloud.version>2025.1.2</spring-cloud.version>
-        <firebase-admin.version>9.3.0</firebase-admin.version>
+        <springdoc.version>3.1.1</springdoc.version>
         <stripe-java.version>25.3.0</stripe-java.version>
         <paypal-version>2.2.0</paypal-version>
-        <mapstruct.version>1.5.5.Final</mapstruct.version>
-        <springdoc.version>3.1.1</springdoc.version>
         <minio.version>9.0.0</minio.version>
         <promethus.version>1.16.5</promethus.version>
         <zipkin-reporter.version>3.5.3</zipkin-reporter.version>
-        <resend-java-version>4.13.0</resend-java-version>
         <anthropic.version>2.48.0</anthropic.version>
         <pdf.version>3.0.8</pdf.version>
         <flyway.version>13.7.0</flyway.version>
@@ -65,19 +63,9 @@
                 <scope>import</scope>
             </dependency>
             <dependency>
-                <groupId>com.resend</groupId>
-                <artifactId>resend-java</artifactId>
-                <version>${resend-java-version}</version>
-            </dependency>
-            <dependency>
                 <groupId>com.anthropic</groupId>
                 <artifactId>anthropic-java</artifactId>
                 <version>${anthropic.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.google.firebase</groupId>
-                <artifactId>firebase-admin</artifactId>
-                <version>${firebase-admin.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.stripe</groupId>
@@ -88,16 +76,6 @@
                 <groupId>com.paypal.sdk</groupId>
                 <artifactId>paypal-server-sdk</artifactId>
                 <version>${paypal-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.mapstruct</groupId>
-                <artifactId>mapstruct</artifactId>
-                <version>${mapstruct.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.mapstruct</groupId>
-                <artifactId>mapstruct-processor</artifactId>
-                <version>${mapstruct.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.pdfbox</groupId>
@@ -176,11 +154,6 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <configuration>
                         <annotationProcessorPaths>
-                            <path>
-                                <groupId>org.mapstruct</groupId>
-                                <artifactId>mapstruct-processor</artifactId>
-                                <version>${mapstruct.version}</version>
-                            </path>
                             <path>
                                 <groupId>org.projectlombok</groupId>
                                 <artifactId>lombok</artifactId>

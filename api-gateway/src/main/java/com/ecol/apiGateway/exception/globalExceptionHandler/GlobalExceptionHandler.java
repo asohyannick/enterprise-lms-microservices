@@ -34,7 +34,11 @@ public class GlobalExceptionHandler {
         return respond(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred", req);
     }
 
-    private ResponseEntity<GatewayErrorResponse> respond(HttpStatus status, String msg, HttpServletRequest req) {
+    private ResponseEntity<GatewayErrorResponse> respond(
+            HttpStatus status,
+            String msg,
+            HttpServletRequest req
+    ) {
         return ResponseEntity.status(status).body(writer.build(status, msg, req));
     }
 }

@@ -7,7 +7,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 @SpringBootApplication
 @EnableCaching
 public class NotificationServiceApplication {
-	public static void main(String[] args) {
+	static void main(String[] args) {
 		SpringApplication.run(NotificationServiceApplication.class, args);
 	}
 }

@@ -1,25 +1,33 @@
-FROM eclipse-temurin:21-jdk-alpine AS build
+FROM eclipse-temurin:25-jdk-alpine AS build
 
-WORKDIR /app
+WORKDIR /workspace
 
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
+COPY pom.xml ./pom.xml
 
-RUN chmod +x mvnw
+COPY payment-service/.mvn/ payment-service/.mvn/
+COPY payment-service/mvnw payment-service/pom.xml payment-service/
 
-RUN ./mvnw dependency:go-offline -q
+WORKDIR /workspace/payment-service
 
-COPY src/ src/
-RUN ./mvnw clean package -DskipTests -q
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
 
-FROM eclipse-temurin:21-jre-alpine AS runtime
+RUN --mount=type=cache,id=m2-payment-service,target=/root/.m2 \
+    ./mvnw -B -q dependency:go-offline
+
+
+COPY payment-service/src/ src/
+RUN --mount=type=cache,id=m2-payment-service,target=/root/.m2 \
+    ./mvnw -B -q clean package -Dmaven.test.skip=true
+
+# ---------- Runtime stage ----------
+FROM eclipse-temurin:25-jre-alpine AS runtime
 
 RUN addgroup -S sms && adduser -S sms -G sms
 USER sms
 
 WORKDIR /app
 
-COPY --from=build /app/target/payment-service-*.jar app.jar
+COPY --from=build /workspace/payment-service/target/payment-service-*.jar app.jar
 
 EXPOSE 8085
 
